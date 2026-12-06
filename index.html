@@ -6,7 +6,7 @@
 a{color:inherit;text-decoration:none}.w{max-width:1100px;margin:auto;padding:0 20px}
 header{background:#fff;position:sticky;top:0;box-shadow:0 1px 8px #0001;z-index:5}
 header .w{display:flex;justify-content:space-between;align-items:center;height:64px}
-.logo{font-weight:800;font-size:22px;color:#0a7cc2}nav a{margin-left:22px;font-weight:500}
+.ph{font-weight:700;color:#0a7cc2;margin-left:auto;margin-right:20px;white-space:nowrap}.logo{white-space:nowrap;font-weight:800;font-size:22px;color:#0a7cc2}nav a{margin-left:22px;font-weight:500}
 .btn{display:inline-block;background:#0a7cc2;color:#fff;padding:12px 26px;border-radius:10px;font-weight:600;border:0;cursor:pointer;font-size:16px}
 .hero{background:linear-gradient(135deg,#0a7cc2,#5cc8f0);color:#fff;padding:90px 0}
 .hero h1{font-size:44px;max-width:640px;line-height:1.15}.hero p{margin:18px 0 28px;font-size:19px;max-width:520px}
@@ -24,9 +24,10 @@ footer{background:#0f2a3d;color:#cde;padding:28px 0;text-align:center}
 .steps{counter-reset:s}details{background:#fff;border-radius:12px;padding:16px 20px;margin-bottom:10px;box-shadow:0 2px 8px #0001}summary{cursor:pointer;font-weight:600}
 .brands{display:flex;flex-wrap:wrap;gap:14px}.brands span{background:#fff;padding:14px 26px;border-radius:10px;font-weight:700;color:#456;box-shadow:0 2px 8px #0001}
 .stars{color:#f5a623}
-@media(max-width:600px){nav{display:none}.hero h1{font-size:32px}}
+@media(max-width:1000px){nav{display:none}}
+@media(max-width:600px){nav{display:none}.logo{font-size:15px}.ph{font-size:14px;margin-right:0}.hero h1{font-size:32px}}
 </style></head><body>
-<header><div class="w"><div class="logo">❄ northairconditioner.ru</div><nav><a href="#catalog">Каталог</a><a href="#services">Услуги</a><a href="#calc">Расчёт</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a></nav></div></header>
+<header><div class="w"><div class="logo">❄ northairconditioner.ru</div><a class="ph" href="tel:+79224989886">📞 +7 (922) 498-98-86</a><nav><a href="#catalog">Каталог</a><a href="#services">Услуги</a><a href="#calc">Расчёт</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a></nav></div></header>
 <div class="hero"><div class="w"><h1>Кондиционеры с установкой за 1 день</h1><p>Подберём, привезём и смонтируем. Гарантия на работы 3 года.</p><a class="btn" href="#contact">Получить консультацию</a></div></div>
 <div class="stats"><div class="w"><div class="g"><div><b>12 лет</b>на рынке</div><div><b>8 500+</b>установок</div><div><b>3 года</b>гарантии</div><div><b>24/7</b>поддержка</div></div></div></div>
 <section id="catalog"><div class="w"><h2>Популярные модели</h2><div class="g">
@@ -69,7 +70,7 @@ footer{background:#0f2a3d;color:#cde;padding:28px 0;text-align:center}
 <details><summary>Есть ли гарантия?</summary><p>3 года на монтаж и гарантия производителя на технику.</p></details></div></section>
 <section id="contact"><div class="w"><h2>Оставьте заявку</h2>
 <form id="lf"><input name="name" placeholder="Ваше имя" required><input name="phone" type="tel" placeholder="Телефон" required><input name="comment" placeholder="Комментарий (необязательно)"><button class="btn">Отправить</button><p id="lm"></p></form></div></section>
-<footer>northairconditioner.ru · +7 (900) 000-00-00 · info@northairconditioner.ru<br>© northairconditioner.ru · Ежедневно 9:00–21:00</footer>
+<footer>northairconditioner.ru · <a href="tel:+79224989886">+7 (922) 498-98-86</a> · info@northairconditioner.ru<br>© northairconditioner.ru · Ежедневно 9:00–21:00</footer>
 <script>
 const a=document.getElementById('a'),sun=document.getElementById('sun');
 function c(){document.getElementById('av').textContent=a.value;const kw=a.value*0.1*(sun.checked?1.25:1);
