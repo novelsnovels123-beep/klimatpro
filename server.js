@@ -14,8 +14,9 @@ http.createServer((q,r)=>{
  if(q.url.startsWith('/admin')){
   const m=(q.headers.authorization||'').split(' ')[1]||'';const pw=Buffer.from(m,'base64').toString().split(':').slice(1).join(':');
   if(!ADMIN||pw!==ADMIN){r.writeHead(401,{'www-authenticate':'Basic realm="admin"'});return r.end(ADMIN?'Auth required':'Set ADMIN_PASSWORD')}
+  if(q.method==='POST'&&q.url==='/admin/delete'){let b='';q.on('data',d=>{b+=d;if(b.length>1e3)q.destroy()});q.on('end',()=>{const id=Number(new URLSearchParams(b).get('id'));fs.writeFileSync(F,JSON.stringify(load().filter(l=>l.id!==id)));r.writeHead(303,{location:'/admin'});r.end()});return}
   const a=load();r.writeHead(200,{'content-type':'text/html; charset=utf-8'});
-  return r.end(`<meta charset=utf-8><meta name=viewport content="width=device-width"><body style="font-family:system-ui;max-width:800px;margin:30px auto;padding:0 16px"><h1>Заявки (${a.length})</h1><table border=1 cellpadding=8 style="border-collapse:collapse;width:100%"><tr><th>Дата<th>Имя<th>Телефон<th>Комментарий</tr>${a.map(l=>`<tr><td>${new Date(l.at).toLocaleString('ru-RU')}<td>${esc(l.name)}<td><a href="tel:${esc(l.phone)}">${esc(l.phone)}</a><td>${esc(l.comment)}`).join('')}</table>`)}
+  return r.end(`<meta charset=utf-8><meta name=viewport content="width=device-width"><body style="font-family:system-ui;max-width:800px;margin:30px auto;padding:0 16px"><h1>Заявки (${a.length})</h1><table border=1 cellpadding=8 style="border-collapse:collapse;width:100%"><tr><th>Дата<th>Имя<th>Телефон<th>Комментарий<th></tr>${a.map(l=>`<tr><td>${new Date(l.at).toLocaleString('ru-RU')}<td>${esc(l.name)}<td><a href="tel:${esc(l.phone)}">${esc(l.phone)}</a><td>${esc(l.comment)}<td><form method=post action=/admin/delete onsubmit="return confirm('Удалить заявку?')"><input type=hidden name=id value=${l.id}><button>Удалить</button></form>`).join('')}</table>`)}
  const p=q.url.split('?')[0];if(p==='/'||p==='/index.html'){r.writeHead(200,{'content-type':'text/html; charset=utf-8'});return fs.createReadStream(path.join(__dirname,'index.html')).pipe(r)}
  r.writeHead(404);r.end('Not found')
 }).listen(PORT,'0.0.0.0',()=>console.log('up',PORT));
