@@ -42,6 +42,9 @@ footer{background:var(--d);color:#cde;padding:36px 0;text-align:center}footer a{
 details{background:#fff;border-radius:14px;padding:18px 22px;margin-bottom:12px;border:1px solid #e6eef5;box-shadow:0 2px 10px #0f2a3d0a}summary{cursor:pointer;font-weight:600}details[open]{border-color:#bfe1f5}
 .brands{display:flex;flex-wrap:wrap;gap:12px}.brands span{background:#fff;padding:13px 26px;border-radius:12px;font-weight:700;color:#567;border:1px solid #e6eef5;transition:.2s}.brands span:hover{color:var(--b);border-color:#bfe1f5}
 .stars{color:#f5a623;letter-spacing:2px}
+.wa{position:fixed;right:20px;bottom:20px;z-index:9;display:flex;align-items:center;gap:10px;background:#25d366;color:#fff;font-weight:700;padding:14px 22px;border-radius:999px;box-shadow:0 10px 26px #25d36680;transition:.2s}
+.wa:hover{transform:translateY(-3px);box-shadow:0 14px 32px #25d366aa}.wa svg{width:26px;height:26px;fill:#fff}
+@media(max-width:600px){.wa span{display:none}.wa{padding:15px}}
 @media(max-width:1000px){nav{display:none}}
 @media(max-width:600px){section{padding:56px 0}.logo{font-size:15px}.ph{font-size:13px;padding:8px 14px}.hero{padding:70px 0 90px}.hero h1{font-size:34px}.hero:after{font-size:200px}h2{font-size:27px}.stats b{font-size:28px}}
 </style></head><body>
@@ -97,4 +100,4 @@ const m=[7,9,12,18,24].find(x=>x>=kw*3.4)||'24+';document.getElementById('r').te
 a.oninput=sun.onchange=c;c();</script><script>
 document.getElementById('lf').onsubmit=async e=>{e.preventDefault();const f=e.target,m=document.getElementById('lm');
 const r=await fetch('/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))}).catch(()=>null);
-if(r&&r.ok){f.innerHTML='<b>Спасибо! Мы перезвоним в течение 15 минут.</b>'}else{m.textContent='Не удалось отправить, проверьте телефон и попробуйте ещё раз.'}}</script></body></html>
+if(r&&r.ok){f.innerHTML='<b>Спасибо! Мы перезвоним в течение 15 минут.</b>'}else{m.textContent='Не удалось отправить, проверьте телефон и попробуйте ещё раз.'}}</script><a class="wa" href="https://wa.me/79224989886?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%BA%D0%BE%D0%BD%D0%B4%D0%B8%D1%86%D0%B8%D0%BE%D0%BD%D0%B5%D1%80" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.7-3-1.3-4.9-4.3-5-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.5z"/></svg><span>WhatsApp</span></a></body></html>
